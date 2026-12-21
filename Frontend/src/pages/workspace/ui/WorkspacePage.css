@@ -1,0 +1,7 @@
+.workspace {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-slate-900);
+}

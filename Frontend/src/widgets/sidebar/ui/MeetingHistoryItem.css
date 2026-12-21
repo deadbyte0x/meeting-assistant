@@ -1,0 +1,204 @@
+.history-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: var(--transition-colors);
+}
+
+.history-item--inactive:hover {
+  background-color: var(--color-slate-100);
+}
+
+.history-item--active {
+  border-color: var(--color-indigo-100);
+  background-color: var(--color-indigo-50);
+}
+
+.history-item__select {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 8px 36px 8px 8px;
+  text-align: left;
+}
+
+.history-item__select:focus-visible {
+  outline: 2px solid var(--color-indigo-600);
+  outline-offset: -2px;
+}
+
+.history-item__icon {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid rgb(226 232 240 / 0.8);
+  background-color: var(--color-white);
+  color: var(--color-slate-400);
+  transition: var(--transition-colors);
+}
+
+.history-item--inactive:hover .history-item__icon {
+  color: var(--color-slate-600);
+}
+
+.history-item--active .history-item__icon {
+  border-color: var(--color-indigo-100);
+  color: var(--color-indigo-600);
+}
+
+.history-item__content {
+  min-width: 0;
+  flex: 1;
+}
+
+.history-item__title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-slate-700);
+  transition: var(--transition-colors);
+}
+
+.history-item--inactive:hover .history-item__title {
+  color: var(--color-slate-900);
+}
+
+.history-item--active .history-item__title {
+  color: var(--color-indigo-950);
+}
+
+.history-item__date {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-slate-400);
+}
+
+.history-item--active .history-item__date {
+  color: rgb(99 102 241 / 0.8);
+}
+
+.history-item__menu-button {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  display: flex;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: var(--color-slate-400);
+  transition: var(--transition-colors), opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.history-item__menu-button:hover {
+  color: var(--color-slate-700);
+}
+
+.history-item__menu-button:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--color-indigo-600);
+  outline-offset: -2px;
+}
+
+.history-item__menu-button--closed {
+  opacity: 1;
+}
+
+.history-item--active .history-item__menu-button--closed {
+  background-color: var(--color-indigo-50);
+}
+
+.history-item--inactive .history-item__menu-button--closed {
+  background-color: transparent;
+}
+
+.history-item__menu-button--closed:hover {
+  background-color: var(--color-white);
+}
+
+.history-item__menu-button--open {
+  opacity: 1;
+  background-color: var(--color-white);
+  color: var(--color-slate-700);
+  box-shadow: var(--shadow-xs);
+}
+
+.history-menu {
+  position: fixed;
+  z-index: 70;
+  border-radius: 8px;
+  border: 1px solid var(--color-slate-200);
+  background-color: var(--color-white);
+  padding: 4px;
+  box-shadow:
+    0 10px 15px -3px rgb(15 23 42 / 0.1),
+    0 4px 6px -4px rgb(15 23 42 / 0.1);
+}
+
+.history-menu__item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-rose-600);
+  transition: var(--transition-colors);
+}
+
+.history-menu__item:hover {
+  background-color: var(--color-rose-50);
+}
+
+.history-menu__item:focus-visible {
+  background-color: var(--color-rose-50);
+  outline: none;
+}
+
+@media (min-width: 1024px) {
+  .history-item__select {
+    padding-right: 4px;
+  }
+
+  .history-item__menu-button--closed {
+    opacity: 0;
+  }
+
+  .history-item:hover .history-item__menu-button--closed,
+  .history-item:focus-within .history-item__menu-button--closed {
+    opacity: 1;
+  }
+
+  .history-item--inactive:hover .history-item__menu-button--closed:not(:hover),
+  .history-item--inactive:focus-within .history-item__menu-button--closed:not(:hover) {
+    background-color: var(--color-slate-100);
+  }
+
+  .history-item--active:hover .history-item__menu-button--closed:not(:hover),
+  .history-item--active:focus-within .history-item__menu-button--closed:not(:hover) {
+    background-color: var(--color-indigo-50);
+  }
+}

@@ -1,0 +1,32 @@
+.copy-button {
+  display: inline-flex;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--color-slate-500);
+  transition: var(--transition-colors);
+}
+
+.copy-button:not(.copy-button--copied):not(.copy-button--error):hover {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-800);
+}
+
+.copy-button:focus-visible {
+  outline: 2px solid var(--color-indigo-600);
+  outline-offset: 2px;
+}
+
+.copy-button--copied {
+  color: var(--color-emerald-600);
+}
+
+.copy-button--error {
+  color: var(--color-rose-600);
+}
