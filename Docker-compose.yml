@@ -11,6 +11,8 @@ services:
       - mkdir -p /shared && rm -rf /shared/* && cp -a /frontend/dist/. /shared/
     volumes:
       - frontend_dist:/shared
+    networks:
+      - meetly
 
   nginx:
     image: nginx:alpine
@@ -26,6 +28,8 @@ services:
         condition: service_completed_successfully
       backend:
         condition: service_started
+    networks:
+      - meetly
 
   backend:
     build:
@@ -36,6 +40,12 @@ services:
       - ./.env
     ports:
       - "3000:3000"
+    networks:
+      - meetly
 
 volumes:
   frontend_dist:
+
+networks:
+  meetly:
+    driver: bridge
